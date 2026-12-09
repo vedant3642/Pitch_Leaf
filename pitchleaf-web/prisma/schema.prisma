@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String   // Hashed password
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  profile   UserProfile?
+  drafts    Draft[]
+}
+
+model UserProfile {
+  id         String   @id @default(uuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status     String   // e.g., Final year student, Senior SWE
+  skills     String   // Comma separated or tech list
+  background String   // Summary bio
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Draft {
+  id             String   @id @default(uuid())
+  userId         String?
+  user           User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  recipientEmail String
+  subject        String
+  body           String
+  tone           String
+  purpose        String?
+  roleContext    String?
+  companyContext String?
+  createdAt      DateTime @default(now())
+}
+
+model LlmConfig {
+  id        String   @id @default("default")
+  endpoint  String   @default("http://localhost:11434/v1")
+  modelName String   @default("qwen2.5:7b")
+  apiKey    String?  @default("")
+  updatedAt DateTime @updatedAt
+}

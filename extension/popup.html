@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PitchLeaf</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header>
+    <div class="brand">
+      <img src="icons/icon.png" alt="PitchLeaf" class="brand-logo">
+      <span class="brand-title">PitchLeaf</span>
+      <span class="brand-badge">AI Outreach</span>
+    </div>
+    <div class="header-actions">
+      <!-- Open Web App Dashboard Button -->
+      <button id="openWebAppBtn" class="icon-btn" title="Open PitchLeaf Web App Dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      </button>
+      <!-- Light / Dark Mode Toggle -->
+      <button id="themeToggle" class="icon-btn" title="Toggle Light / Dark Mode">
+        <svg id="themeIconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <!-- Edit Persona Settings -->
+      <button id="settingsBtn" class="icon-btn" title="Edit Persona">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: COMPOSE -->
+    <div id="viewCompose">
+      <!-- Detected Context Banner -->
+      <div class="banner">
+        <div class="banner-content">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <div>
+            <div class="banner-badge">Detected Job / Role</div>
+            <div id="detectedJobTitle" class="banner-title">Scanning current tab...</div>
+          </div>
+        </div>
+        <button id="rescanBtn" class="icon-btn" title="Rescan page">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+        </button>
+      </div>
+
+      <!-- Form Inputs -->
+      <div style="margin-top: 12px;">
+        <div class="form-group">
+          <label class="form-label">To (Hiring Manager / Team Email)</label>
+          <input id="recipientEmail" type="email" placeholder="hr@company.com">
+        </div>
+
+        <div class="form-group">
+          <div class="input-row">
+            <div>
+              <label class="form-label">Role Title</label>
+              <input id="roleTitle" type="text" placeholder="e.g. React Dev Intern">
+            </div>
+            <div>
+              <label class="form-label">Company Name</label>
+              <input id="companyName" type="text" placeholder="e.g. Swiggy">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Application Focus / Standout Projects</label>
+          <textarea id="pitchPurpose" rows="2" placeholder="Highlighting fullstack projects and relevant experience."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Pitch Tone</label>
+          <div class="tone-selector">
+            <button type="button" data-tone="professional" class="tone-btn active">Professional</button>
+            <button type="button" data-tone="enthusiastic" class="tone-btn">Enthusiastic</button>
+            <button type="button" data-tone="concise" class="tone-btn">Concise</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <button id="generateBtn" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+            <span>Generate Outreach Pitch</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: LOADING -->
+    <div id="viewLoading" class="hidden">
+      <div class="card loading-box">
+        <div class="pulse-dot"></div>
+        <div id="loadingStatusText" style="font-size: 12px; font-weight: 600; color: var(--primary);">
+          Reading job requirements & matching profile...
+        </div>
+        <div style="width: 100%; margin-top: 10px;">
+          <div class="shimmer-line" style="width: 80%;"></div>
+          <div class="shimmer-line" style="width: 100%;"></div>
+          <div class="shimmer-line" style="width: 90%;"></div>
+          <div class="shimmer-line" style="width: 60%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: RESULT -->
+    <div id="viewResult" class="hidden">
+      <div class="status-header">
+        <span class="status-success">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          Pitch Generated
+        </span>
+        <button id="rerollBtn" class="link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          Re-roll
+        </button>
+      </div>
+
+      <div class="card" style="margin-bottom: 8px;">
+        <label class="form-label" style="margin-bottom: 3px;">Subject Line</label>
+        <input id="draftSubject" type="text" style="font-weight: 600;">
+      </div>
+
+      <div class="card" style="margin-bottom: 12px;">
+        <label class="form-label" style="margin-bottom: 3px;">Email Pitch</label>
+        <textarea id="draftBody" rows="7" style="line-height: 1.5; font-size: 11.5px;"></textarea>
+      </div>
+
+      <button id="openGmailBtn" class="btn-action">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        <span>Open in Gmail (1-Click Compose) &rarr;</span>
+      </button>
+
+      <button id="copyBtn" class="btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <span id="copyBtnLabel">Copy Pitch to Clipboard</span>
+      </button>
+    </div>
+
+    <!-- VIEW 4: SETTINGS / PERSONA -->
+    <div id="viewSettings" class="hidden">
+      <div class="status-header">
+        <span style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Applicant Persona</span>
+        <button id="closeSettingsBtn" class="link-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input id="personaName" type="text" value="Priya Sharma">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Education / Status</label>
+          <input id="personaStatus" type="text" value="Final year B.Tech CSE student at VIT">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Key Skills & Tech Stack</label>
+          <input id="personaSkills" type="text" value="React, Next.js, TypeScript, Node.js, Tailwind">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Background / Projects</label>
+          <textarea id="personaBackground" rows="3">Passionate about building fast, responsive user interfaces and AI tools.</textarea>
+        </div>
+
+        <button id="savePersonaBtn" class="btn-primary" style="margin-top: 6px;">
+          Save Persona
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

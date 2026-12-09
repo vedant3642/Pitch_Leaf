@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+
+<html class="transition-colors duration-300" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+/* Smooth dark mode transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "inverse-on-surface": "#eaf1ff",
+          "on-tertiary-fixed-variant": "#3323cc",
+          "surface-container": "#e5eeff",
+          "mint-teal": "#0D9488",
+          "on-error": "#ffffff",
+          "primary": "#006c49",
+          "inverse-primary": "#4edea3",
+          "inverse-surface": "#213145",
+          "surface-variant": "#d3e4fe",
+          "error": "#ba1a1a",
+          "on-tertiary": "#ffffff",
+          "on-surface-variant": "#3c4a42",
+          "on-tertiary-fixed": "#0f0069",
+          "on-primary-fixed": "#002113",
+          "error-container": "#ffdad6",
+          "tertiary-fixed": "#e2dfff",
+          "surface-tint": "#006c49",
+          "on-secondary": "#ffffff",
+          "outline": "#6c7a71",
+          "glass-indigo-tint": "rgba(79, 70, 229, 0.04)",
+          "on-tertiary-container": "#2300bf",
+          "surface": "#f8f9ff",
+          "on-secondary-container": "#514f81",
+          "surface-card-subtle": "#F1F5F9",
+          "tertiary-fixed-dim": "#c3c0ff",
+          "midnight-slate": "#0F172A",
+          "border-subtle": "#E2E8F0",
+          "on-secondary-fixed-variant": "#444173",
+          "on-background": "#0b1c30",
+          "background": "#f8f9ff",
+          "primary-fixed": "#6ffbbe",
+          "on-secondary-fixed": "#181445",
+          "on-primary-container": "#00422b",
+          "surface-container-low": "#eff4ff",
+          "surface-card": "#FFFFFF",
+          "indigo-mid": "#312E81",
+          "tertiary": "#4d44e3",
+          "on-surface": "#0b1c30",
+          "secondary-container": "#c7c3fe",
+          "primary-fixed-dim": "#4edea3",
+          "glass-mint-tint": "rgba(16, 185, 129, 0.06)",
+          "secondary-fixed": "#e3dfff",
+          "emerald-dark": "#047857",
+          "surface-dim": "#cbdbf5",
+          "primary-container": "#10b981",
+          "emerald-deep": "#059669",
+          "surface-bright": "#f8f9ff",
+          "outline-variant": "#bbcabf",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-high": "#dce9ff",
+          "surface-canvas": "#F8FAFC",
+          "secondary-fixed-dim": "#c4c1fb",
+          "tertiary-container": "#9a98ff",
+          "surface-container-highest": "#d3e4fe",
+          "on-primary": "#ffffff",
+          "on-error-container": "#93000a",
+          "border-glass": "rgba(255, 255, 255, 0.65)",
+          "secondary": "#5b598c",
+          "on-primary-fixed-variant": "#005236"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-md": "0.75rem",
+          "margin": "1rem",
+          "space-xl": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1rem",
+          "gutter": "1rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "display-lg": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "headline-sm": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "display-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface dark:bg-[#0a0f1d] font-body-md text-body-md text-on-surface dark:text-[#f8fafc] antialiased transition-colors duration-300"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/80 dark:bg-[#0a0f1d]/85 backdrop-blur-xl border-b border-transparent dark:border-[#1e293b] shadow-[0_1px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_1px_12px_rgba(0,0,0,0.3)] transition-colors"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><div class="flex items-center gap-4 shrink-0"><div class="flex items-center gap-2.5"><img alt="PitchLeaf Logo" class="w-8 h-8 object-contain drop-shadow-sm" src="/logo.png"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-midnight-slate dark:text-white leading-none">PitchLeaf</span><span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 font-medium">AI Outreach Suite</span></div></div><div class="hidden xl:flex items-center gap-2 pl-3"><span class="px-2 py-0.5 rounded-full bg-surface-container dark:bg-slate-800 font-label-sm text-label-sm text-on-surface-variant dark:text-slate-300 font-medium">v1.0 Ready</span><span class="px-2 py-0.5 rounded-full bg-glass-mint-tint dark:bg-emerald-950/50 dark:border dark:border-emerald-800/40 font-label-sm text-label-sm text-emerald-dark dark:text-emerald-400 font-medium">Works with Gemini &amp; Gmail</span></div></div><nav class="hidden lg:flex items-center gap-7 shrink-0" data-active-classes="text-primary font-bold"><a aria-current="page" class="transition-colors text-primary dark:text-primary-container font-bold" data-path="interactive-extension-demo" href="#">Interactive Extension Demo</a><a class="text-on-surface-variant dark:text-slate-300 hover:text-on-surface dark:hover:text-white font-label-md text-label-md transition-colors" data-path="features-and-detection" href="#">Features &amp; Detection</a><a class="text-on-surface-variant dark:text-slate-300 hover:text-on-surface dark:hover:text-white font-label-md text-label-md transition-colors" data-path="the-5-extension-screens" href="#">The 5 Extension Screens</a><a class="text-on-surface-variant dark:text-slate-300 hover:text-on-surface dark:hover:text-white font-label-md text-label-md transition-colors" data-path="workflow-guide" href="#">Workflow Guide</a></nav><div class="flex items-center gap-3 shrink-0"><!-- Dark Mode Toggle Button --><button aria-label="Toggle Dark and Light Mode" class="flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container-low dark:bg-slate-800 text-on-surface-variant dark:text-amber-300 hover:text-midnight-slate dark:hover:text-amber-200 border border-slate-200 dark:border-slate-700 hover:bg-surface-container dark:hover:bg-slate-700/80 transition-all shadow-xs" id="dark-mode-toggle" title="Switch Theme"><span class="material-symbols-outlined text-[19px]" id="theme-toggle-icon">dark_mode</span></button><a class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container hover:bg-emerald-deep text-on-primary font-label-md text-label-md transition-all shadow-[0_1px_3px_rgba(15,23,42,0.08)]" data-path="install-extension" href="#"><span class="material-symbols-outlined text-[18px]">download</span><span class="">Install Chrome Extension</span></a><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-container/20 dark:ring-primary-container/40" src="https://lh3.googleusercontent.com/aida/AEtjO1XboXed-K-jop2tZwnuD_oYrhtjXnmyrPqqPfgpQqTf1s3gTXb7-jmsiyZj3EKdQwvlLuJ1HCul0ObWCR4BDX_k2rl_K34NdrRqC47iUujDex98cDvg6VX54VHM55LqfiVktW3mQ5TYmlPfosulAOBcT4MWcrQiWL-IUKB4Hq4KdkFwtVEwj7JmVMOegRE_NpyTVYclIZRJ097PGfP0DYsQCDKGA1t0rTgAQZaKIgEZukyizB9qk6QGcg"/></div></div></header><main class="w-full pt-20 bg-surface dark:bg-[#0a0f1d] min-h-[calc(100vh-140px)] transition-colors"><div class="flex flex-col w-full">
+<!-- Top Hero & Interactive Extension Simulator Showcase -->
+<section class="relative w-full overflow-hidden pb-20 pt-8 lg:pt-14">
+<!-- Ambient organic gradient blurs behind hero -->
+<div class="absolute top-12 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-tr from-glass-mint-tint via-primary-container/10 to-glass-indigo-tint dark:from-emerald-950/20 dark:via-emerald-500/10 dark:to-indigo-950/20 blur-3xl pointer-events-none rounded-full"></div>
+<div class="absolute -top-24 right-10 w-96 h-96 bg-primary-fixed/20 dark:bg-emerald-500/10 blur-3xl pointer-events-none rounded-full"></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+<!-- Left Column: Compelling Pitch & Real Metrics -->
+<div class="lg:col-span-6 flex flex-col justify-center space-y-6 pt-2 lg:pt-6">
+<div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-midnight-slate dark:bg-slate-800 border border-slate-700/50 text-surface-bright shadow-sm"><span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span><span class="font-label-sm text-label-sm text-surface-bright uppercase tracking-wider font-semibold">PitchLeaf Chrome Extension v1.0</span><span class="text-primary-fixed font-label-sm text-label-sm font-medium">· Powered by Gemini 1.5</span></div>
+<h1 class="font-display-lg text-display-lg text-midnight-slate dark:text-white tracking-tight">
+            Write smarter pitches straight from any job post in seconds.
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant dark:text-slate-300 max-w-xl leading-relaxed">
+            PitchLeaf turns open roles on LinkedIn, Swiggy, Wellfound &amp; Indeed into personalized, high-converting outreach emails powered by Gemini AI and sent via Gmail in 1 click.
+          </p>
+<!-- Core Stat Pills -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+<div class="p-3 rounded-xl bg-surface-container-lowest dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-sm flex flex-col">
+<span class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-bold">⚡ 3s</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 mt-0.5">Draft Latency</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-sm flex flex-col">
+<span class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-bold">🎯 98%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 mt-0.5">Context Accuracy</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-sm flex flex-col">
+<span class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-bold">🔒 Zero</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 mt-0.5">Device Telemetry</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-sm flex flex-col">
+<span class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-bold">📬 1-Click</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 mt-0.5">Gmail Compose</span>
+</div>
+</div>
+<!-- CTAs -->
+<div class="flex flex-wrap items-center gap-4 pt-3">
+<a class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-primary-container hover:bg-emerald-deep text-on-primary font-label-md text-label-md transition-all shadow-md hover:shadow-lg" href="#install">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="">Add to Chrome (Free Forever)</span>
+</a>
+<button class="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-surface-container-lowest dark:bg-[#131d36] hover:bg-surface-container dark:hover:bg-[#1e293b] text-midnight-slate dark:text-slate-100 border border-transparent dark:border-[#1e293b] font-label-md text-label-md transition-all shadow-sm" onclick="stepThroughExtension()">
+<span class="material-symbols-outlined text-[20px] text-primary dark:text-primary-container">play_circle</span>
+<span class="">Walkthrough 5 Screens</span>
+</button>
+</div>
+<!-- Trust Proofline -->
+<div class="flex items-center gap-3 pt-2 text-on-surface-variant dark:text-slate-400 font-label-sm text-label-sm">
+<div class="flex -space-x-1.5">
+<span class="w-6 h-6 rounded-full bg-emerald-dark text-on-primary flex items-center justify-center font-bold text-[10px]">PS</span>
+<span class="w-6 h-6 rounded-full bg-indigo-mid text-on-primary flex items-center justify-center font-bold text-[10px]">RK</span>
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-[10px]">AL</span>
+</div>
+<span class="">Trusted by 1,200+ job seekers &amp; founders landing interviews weekly.</span>
+</div>
+</div>
+<!-- Right Column: Interactive Chrome Browser Window + Active PitchLeaf Extension Popup -->
+<div class="lg:col-span-6 flex flex-col items-center">
+<!-- Chrome Window Mockup Frame -->
+<div class="w-full max-w-[500px] bg-surface-container-lowest dark:bg-[#0f172a] rounded-2xl shadow-xl dark:shadow-2xl dark:border dark:border-[#1e293b] overflow-hidden flex flex-col">
+<!-- Browser Chrome Top Bar -->
+<div class="bg-midnight-slate dark:bg-[#090d16] px-4 py-3 flex items-center justify-between gap-3 text-surface-bright"><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-error/70"></span><span class="w-3 h-3 rounded-full bg-surface-dim"></span><span class="w-3 h-3 rounded-full bg-primary-container/70"></span></div><div class="flex-1 max-w-[280px] bg-surface-container-lowest dark:bg-[#131d36] px-3 py-1 rounded-md text-[11px] font-mono text-midnight-slate dark:text-slate-200 flex items-center gap-1.5 truncate shadow-sm"><span class="material-symbols-outlined text-[13px] text-primary dark:text-primary-container">lock</span><span class="truncate">careers.swiggy.com/jobs/react-dev-intern</span></div><div class="flex items-center gap-1.5"><div class="w-7 h-7 rounded-md bg-emerald-dark text-on-primary flex items-center justify-center shadow-sm cursor-pointer" title="PitchLeaf Active Extension"><span class="material-symbols-outlined text-[16px]">eco</span></div></div></div>
+<!-- Browser Viewport Background Mock with Floating 380px PitchLeaf Extension Popup -->
+<div class="relative bg-surface-canvas dark:bg-[#0b1120] p-4 sm:p-6 flex justify-end min-h-[640px]">
+<!-- Subtle Background Webpage content (Swiggy Career Page snippet) -->
+<div class="absolute inset-x-6 top-6 bottom-6 opacity-30 dark:opacity-15 pointer-events-none select-none overflow-hidden space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container dark:bg-slate-700 flex items-center justify-center font-bold text-midnight-slate dark:text-white">SW</div>
+<div>
+<div class="h-4 w-44 bg-surface-container-highest dark:bg-slate-700 rounded"></div>
+<div class="h-3 w-28 bg-surface-container dark:bg-slate-800 rounded mt-1"></div>
+</div>
+</div>
+<div class="h-3 w-5/6 bg-surface-container dark:bg-slate-700 rounded"></div>
+<div class="h-3 w-4/6 bg-surface-container dark:bg-slate-700 rounded"></div>
+<div class="h-3 w-3/6 bg-surface-container dark:bg-slate-700 rounded"></div>
+<div class="p-4 rounded-xl bg-surface-container-low dark:bg-slate-800 space-y-2 mt-4">
+<div class="h-3 w-2/3 bg-surface-container-highest dark:bg-slate-700 rounded"></div>
+<div class="h-3 w-1/2 bg-surface-container dark:bg-slate-700 rounded"></div>
+</div>
+</div>
+<!-- PITCHLEAF EXTENSION POPUP CONTAINER (Fixed 380px spec) -->
+<div class="relative z-10 w-full max-w-[390px] bg-surface-card dark:bg-[#0f172a] rounded-xl shadow-2xl dark:border dark:border-[#1e293b] flex flex-col overflow-hidden">
+<!-- Popup Extension Header -->
+<div class="px-4 py-3 bg-surface-container-lowest dark:bg-[#0f172a] border-b border-transparent dark:border-[#1e293b] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<img alt="PitchLeaf" class="w-5 h-5 object-contain" src="/logo.png"/>
+<span class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white text-[15px] font-bold">PitchLeaf</span>
+<span class="px-1.5 py-0.5 rounded bg-glass-mint-tint dark:bg-emerald-950/60 font-label-sm text-label-sm text-emerald-dark dark:text-emerald-400 font-medium text-[10px]">Active</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant dark:text-slate-400">
+<button class="p-1 hover:text-midnight-slate dark:hover:text-white hover:bg-surface-container dark:hover:bg-slate-800 rounded transition-colors" onclick="setScreen(6)" title="Settings">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+<button class="p-1 hover:text-midnight-slate dark:hover:text-white hover:bg-surface-container dark:hover:bg-slate-800 rounded transition-colors" onclick="resetFlow()" title="Reset Demo">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Interactive Tab Switcher for Quick Screen Exploration -->
+<div class="px-3 py-2 bg-surface-container-low dark:bg-[#131d36] flex items-center justify-between gap-1 overflow-x-auto border-b border-transparent dark:border-[#1e293b]">
+<button class="screen-tab px-2 py-1 rounded text-[11px] font-label-sm font-semibold transition-all bg-surface-card dark:bg-[#1e293b] text-midnight-slate dark:text-white shadow-xs" id="tab-1" onclick="setScreen(1)">1. Welcome</button>
+<button class="screen-tab px-2 py-1 rounded text-[11px] font-label-sm text-on-surface-variant dark:text-slate-400 hover:text-midnight-slate dark:hover:text-white transition-all" id="tab-2" onclick="setScreen(2)">2. Profile</button>
+<button class="screen-tab px-2 py-1 rounded text-[11px] font-label-sm text-on-surface-variant dark:text-slate-400 hover:text-midnight-slate dark:hover:text-white transition-all" id="tab-3" onclick="setScreen(3)">3. Compose</button>
+<button class="screen-tab px-2 py-1 rounded text-[11px] font-label-sm text-on-surface-variant dark:text-slate-400 hover:text-midnight-slate dark:hover:text-white transition-all" id="tab-4" onclick="setScreen(4)">4. Loading</button>
+<button class="screen-tab px-2 py-1 rounded text-[11px] font-label-sm text-on-surface-variant dark:text-slate-400 hover:text-midnight-slate dark:hover:text-white transition-all" id="tab-5" onclick="setScreen(5)">5. Review</button>
+</div>
+<!-- DYNAMIC SCREEN CONTAINER -->
+<div class="p-4 sm:p-5 flex-1 flex flex-col justify-between min-h-[460px] bg-surface-canvas dark:bg-[#0b1120]" id="extension-screen-content">
+<!-- SCREEN 1: Welcome / Sign-in -->
+<div class="extension-screen flex flex-col items-center justify-center text-center space-y-5 my-auto" id="screen-1">
+<img alt="PitchLeaf Logo" class="w-20 h-20 object-contain mx-auto mb-4 drop-shadow" src="/logo.png"/>
+<div class="space-y-1.5">
+<h3 class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-bold">Land interviews faster</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400 max-w-[260px]">Generate hyper-tailored job applications straight from your active tab.</p>
+</div>
+<div class="w-full space-y-2.5 pt-2">
+<button class="w-full py-2.5 px-4 rounded-lg bg-surface-card dark:bg-[#1e293b] hover:bg-surface-card-subtle dark:hover:bg-[#28384f] text-midnight-slate dark:text-white font-label-md text-label-md flex items-center justify-center gap-2.5 shadow-sm dark:border dark:border-[#334155] transition-all" onclick="setScreen(2)">
+<svg class="w-4 h-4" viewbox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"></path><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"></path></svg>
+<span class="">Continue with Google</span>
+</button>
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container hover:bg-emerald-deep text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm transition-all" onclick="setScreen(2)">
+<span class="">Get Started Instantly</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant dark:text-slate-400 font-label-sm text-label-sm pt-2">
+<span class="material-symbols-outlined text-[15px] text-emerald-dark dark:text-emerald-400">shield</span>
+<span class="">Zero telemetry. Data stays on your device.</span>
+</div>
+</div>
+<!-- SCREEN 2: Profile Setup -->
+<div class="extension-screen hidden flex flex-col space-y-4" id="screen-2">
+<div class="flex items-center justify-between pb-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-bold">Your Outreach Profile</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Step 1 of 1 · Stored locally</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container dark:bg-slate-800 font-label-sm text-label-sm text-midnight-slate dark:text-slate-200 font-semibold">100% Private</span>
+</div>
+<div class="space-y-3">
+<div>
+<label class="block font-label-sm text-label-sm text-midnight-slate dark:text-slate-200 font-semibold mb-1">Your Full Name</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-card dark:bg-[#1e293b] text-on-surface dark:text-white dark:border dark:border-[#334155] font-body-sm text-body-sm shadow-xs focus:outline-none" id="profile-name-input" type="text" value="Priya Sharma"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-midnight-slate dark:text-slate-200 font-semibold mb-1">Current Background / College</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-card dark:bg-[#1e293b] text-on-surface dark:text-white dark:border dark:border-[#334155] font-body-sm text-body-sm shadow-xs focus:outline-none" id="profile-status-input" type="text" value="Final year B.Tech CS @ VIT"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-midnight-slate dark:text-slate-200 font-semibold mb-1.5">Core Skills &amp; Stack</label>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-glass-mint-tint dark:bg-emerald-950/60 dark:border dark:border-emerald-800/40 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold flex items-center gap-1">React <span class="material-symbols-outlined text-[13px] cursor-pointer">close</span></span>
+<span class="px-2.5 py-1 rounded-full bg-glass-mint-tint dark:bg-emerald-950/60 dark:border dark:border-emerald-800/40 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold flex items-center gap-1">Node.js <span class="material-symbols-outlined text-[13px] cursor-pointer">close</span></span>
+<span class="px-2.5 py-1 rounded-full bg-glass-mint-tint dark:bg-emerald-950/60 dark:border dark:border-emerald-800/40 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold flex items-center gap-1">TypeScript <span class="material-symbols-outlined text-[13px] cursor-pointer">close</span></span>
+<span class="px-2.5 py-1 rounded-full bg-glass-mint-tint dark:bg-emerald-950/60 dark:border dark:border-emerald-800/40 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold flex items-center gap-1">Next.js <span class="material-symbols-outlined text-[13px] cursor-pointer">close</span></span>
+<button class="px-2 py-1 rounded-full bg-surface-container dark:bg-slate-800 hover:bg-surface-container-high dark:hover:bg-slate-700 text-midnight-slate dark:text-slate-300 font-label-sm text-label-sm flex items-center gap-0.5">+ Add</button>
+</div>
+</div>
+</div>
+<div class="pt-4 mt-auto">
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container hover:bg-emerald-deep text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm transition-all" onclick="setScreen(3)">
+<span class="">Save &amp; Auto-Detect Job</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- SCREEN 3: Active Compose -->
+<div class="extension-screen hidden flex flex-col space-y-3.5" id="screen-3">
+<!-- Context Detected Glass Banner -->
+<div class="p-3 rounded-xl bg-glass-mint-tint dark:bg-emerald-950/40 dark:border dark:border-emerald-800/40 flex items-start justify-between gap-2 shadow-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-emerald-400 text-[20px] shrink-0">pin_drop</span>
+<div>
+<p class="font-label-sm text-label-sm text-emerald-dark dark:text-emerald-400 font-bold">Detected Active Role</p>
+<p class="font-headline-sm text-headline-sm text-[13px] text-midnight-slate dark:text-white font-semibold leading-tight">React Dev Intern @ Swiggy</p>
+</div>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-card dark:bg-[#1e293b] text-midnight-slate dark:text-slate-200 font-label-sm text-label-sm text-[10px] font-semibold">Bengaluru</span>
+</div>
+<!-- To field prefilled -->
+<div>
+<label class="block font-label-sm text-label-sm text-midnight-slate dark:text-slate-200 font-semibold mb-1">To (Hiring Manager / Team)</label>
+<input class="w-full px-3 py-1.5 rounded-lg bg-surface-card dark:bg-[#1e293b] text-on-surface dark:text-white dark:border dark:border-[#334155] font-body-sm text-body-sm shadow-xs focus:outline-none" id="demo-recipient-email" type="email" value="hr@swiggy.in"/>
+</div>
+<!-- What's this email about -->
+<div>
+<label class="block font-label-sm text-label-sm text-midnight-slate dark:text-slate-200 font-semibold mb-1">Application Focus / Projects</label>
+<textarea id="demo-purpose" class="w-full px-3 py-1.5 rounded-lg bg-surface-card dark:bg-[#1e293b] text-on-surface dark:text-white dark:border dark:border-[#334155] font-body-sm text-body-sm shadow-xs focus:outline-none resize-none" rows="2">Applying for the React Dev internship role with 3 live full-stack projects including a real-time order tracking dashboard.</textarea>
+</div>
+<!-- Tone chips -->
+<div>
+<label class="block font-label-sm text-label-sm text-midnight-slate dark:text-slate-200 font-semibold mb-1.5">Voice Tone</label>
+<div class="flex items-center gap-2">
+<button class="tone-btn active px-3 py-1 rounded-full bg-glass-mint-tint dark:bg-emerald-950/60 dark:border dark:border-emerald-800/40 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-xs">
+<span class="material-symbols-outlined text-[13px]">check</span> Professional
+                        </button>
+<button class="tone-btn px-3 py-1 rounded-full bg-surface-card dark:bg-[#1e293b] dark:border dark:border-[#334155] text-on-surface-variant dark:text-slate-300 font-label-sm text-label-sm">Enthused</button>
+<button class="tone-btn px-3 py-1 rounded-full bg-surface-card dark:bg-[#1e293b] dark:border dark:border-[#334155] text-on-surface-variant dark:text-slate-300 font-label-sm text-label-sm">Crisp</button>
+</div>
+</div>
+<!-- Generate CTA -->
+<div class="pt-2 mt-auto">
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container hover:bg-emerald-deep text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-md transition-all" onclick="startAiGeneration()">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span class="">Generate Email (Gemini AI)</span>
+</button>
+</div>
+</div>
+<!-- SCREEN 4: Loading State (Gemini Shimmer) -->
+<div class="extension-screen hidden flex flex-col justify-between h-full py-4" id="screen-4">
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-ping"></span>
+<span class="font-label-md text-label-md text-emerald-dark dark:text-emerald-400 font-bold" id="loading-cue">Reading job requirements...</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">Gemini 1.5 Pro</span>
+</div>
+<!-- Skeleton Shimmer simulation -->
+<div class="space-y-3 p-3.5 rounded-xl bg-surface-card dark:bg-[#1e293b] dark:border dark:border-[#334155] shadow-sm">
+<div class="h-4 w-3/4 rounded bg-surface-container dark:bg-slate-700 animate-pulse"></div>
+<div class="h-3 w-full rounded bg-surface-container-low dark:bg-slate-800 animate-pulse"></div>
+<div class="h-3 w-5/6 rounded bg-surface-container-low dark:bg-slate-800 animate-pulse"></div>
+<div class="h-3 w-4/6 rounded bg-surface-container-low dark:bg-slate-800 animate-pulse"></div>
+<div class="h-3 w-2/3 rounded bg-surface-container-low dark:bg-slate-800 animate-pulse"></div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-high/40 dark:bg-slate-800/60 dark:border dark:border-[#334155] flex items-center gap-2.5 text-on-surface-variant dark:text-slate-300 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-midnight-slate dark:text-slate-200">psychology</span>
+<span id="loading-profile-cue" class="text-[11px]">Aligning applicant background and projects with hiring guidelines...</span>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full py-2 rounded-lg bg-surface-card dark:bg-[#1e293b] hover:bg-surface-card-subtle dark:hover:bg-[#28384f] text-on-surface-variant dark:text-slate-300 font-label-sm text-label-sm shadow-xs dark:border dark:border-[#334155] transition-colors" onclick="setScreen(3)">
+                        Cancel Generation
+                      </button>
+</div>
+</div>
+<!-- SCREEN 5: Draft Review & Gmail 1-Click Launch -->
+<div class="extension-screen hidden flex flex-col space-y-3" id="screen-5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-emerald-dark dark:text-emerald-400 font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">check_circle</span> Pitch Generated (342 chars)
+                      </span>
+<button class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 hover:text-midnight-slate dark:hover:text-white flex items-center gap-0.5" onclick="setScreen(3)">
+<span class="material-symbols-outlined text-[13px]">refresh</span> Re-roll
+                      </button>
+</div>
+<!-- Subject Preview -->
+<div class="bg-surface-card dark:bg-[#1e293b] dark:border dark:border-[#334155] p-2.5 rounded-lg shadow-xs space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">Subject</span>
+<p id="demo-output-subject" class="font-label-md text-label-md text-midnight-slate dark:text-white font-bold">Application for React Dev Intern — Priya Sharma</p>
+</div>
+<!-- Draft Body preview textarea editable -->
+<div class="relative bg-surface-card dark:bg-[#1e293b] dark:border dark:border-[#334155] p-3 rounded-lg shadow-xs flex-1">
+<div id="demo-output-body" class="text-[12px] leading-relaxed text-on-surface dark:text-slate-200 space-y-2 font-mono max-h-[170px] overflow-y-auto whitespace-pre-wrap">
+<p class="">Hi Swiggy Hiring Team,</p>
+<p class="">I noticed your opening for the React Dev Intern role. As a final-year CS undergrad at VIT with hands-on experience building reactive SPAs with Next.js &amp; TypeScript, I'd love to contribute to your rider and order tracking experiences.</p>
+<p class="">Recently, I shipped a low-latency live dispatch tracker reducing render bottlenecks by 34%. Here's my portfolio: github.com/priyasharma</p>
+<p class="">Best regards,<br/>Priya Sharma</p>
+</div>
+</div>
+<!-- Actions -->
+<div class="space-y-2 pt-1">
+<a class="w-full py-2.5 px-4 rounded-lg bg-midnight-slate hover:bg-indigo-mid text-surface-bright font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm transition-all" id="demo-gmail-btn" onclick="openDemoGmail(event)" href="#" target="_blank">
+<span class="material-symbols-outlined text-[18px]">outgoing_mail</span>
+<span class="">Open in Gmail (1-Click Compose) →</span>
+</a>
+<button class="w-full py-2 px-3 rounded-lg bg-surface-card dark:bg-[#1e293b] hover:bg-surface-card-subtle dark:hover:bg-[#28384f] text-midnight-slate dark:text-white dark:border dark:border-[#334155] font-label-sm text-label-sm flex items-center justify-center gap-1.5 shadow-xs transition-colors" onclick="copyDraftSuccess(this)">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span class="" id="copy-btn-label">Copy Pitch to Clipboard</span>
+</button>
+</div>
+</div>
+<!-- SCREEN 6: Settings Modal View -->
+<div class="extension-screen hidden flex flex-col space-y-4" id="screen-6">
+<div class="flex items-center justify-between pb-1">
+<h3 class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-bold">Extension Settings</h3>
+<button class="text-on-surface-variant dark:text-slate-400 hover:text-midnight-slate dark:hover:text-white" onclick="setScreen(3)">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="p-3 rounded-xl bg-surface-card dark:bg-[#1e293b] dark:border dark:border-[#334155] shadow-xs flex items-center gap-3">
+<div id="settings-avatar" class="w-10 h-10 rounded-full bg-emerald-dark text-on-primary flex items-center justify-center font-bold">PS</div>
+<div class="flex-1">
+<p id="settings-name-display" class="font-label-md text-label-md text-midnight-slate dark:text-white font-bold">Priya Sharma</p>
+<p id="settings-email-display" class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">priya.sharma@vit.ac.in</p>
+</div>
+<span class="px-2 py-0.5 rounded bg-glass-mint-tint dark:bg-emerald-950/60 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold">Pro Plan</span>
+</div>
+<div class="space-y-3">
+<div>
+<div class="flex items-center justify-between mb-1">
+<label class="font-label-sm text-label-sm text-midnight-slate dark:text-slate-200 font-semibold">Gemini API Key</label>
+<a class="text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm hover:underline" href="https://aistudio.google.com" target="_blank">Get Key from AI Studio</a>
+</div>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-card dark:bg-[#1e293b] text-on-surface dark:text-white dark:border dark:border-[#334155] font-mono text-[11px] shadow-xs focus:outline-none" type="password" value="AIzaSyB9023xLkmd9982481023_pitchleaf"/>
+</div>
+<div class="space-y-2 pt-1">
+<label class="flex items-center justify-between text-midnight-slate dark:text-slate-200 font-label-sm text-label-sm cursor-pointer">
+<span class="">Auto-detect open job tabs</span>
+<input checked="" class="accent-primary-container" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between text-midnight-slate dark:text-slate-200 font-label-sm text-label-sm cursor-pointer">
+<span class="">Include GitHub &amp; Portfolio Links</span>
+<input checked="" class="accent-primary-container" type="checkbox"/>
+</label>
+</div>
+</div>
+<div class="pt-4 mt-auto">
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container hover:bg-emerald-deep text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm transition-all" onclick="setScreen(3)">
+<span class="">Save Preferences</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Extension Popup Footer Micro Status -->
+<div class="px-4 py-2 bg-surface-container-low dark:bg-[#131d36] border-t border-transparent dark:border-[#1e293b] flex items-center justify-between text-[10px] text-on-surface-variant dark:text-slate-400">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Gemini API Online
+                  </span>
+<span class="">PitchLeaf popup v1.0.4</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: The 5 Extension Screens Visual Breakdown Grid -->
+<section class="w-full py-16 lg:py-24 bg-surface-container-lowest dark:bg-[#0b1120] border-y border-transparent dark:border-[#1e293b] relative transition-colors">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12">
+<!-- Section Title & Narrative -->
+<div class="max-w-3xl space-y-3">
+<span class="font-label-sm text-label-sm text-emerald-dark dark:text-emerald-400 font-bold uppercase tracking-wider">Engineered for Focus</span>
+<h2 class="font-headline-lg text-headline-lg text-midnight-slate dark:text-white font-bold">
+          The 5 Extension Screens. Zero friction from job post to sent draft.
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant dark:text-slate-300">
+          Built strictly inside the 380px Chrome extension viewport constraint. Every screen executes a distinct phase of context extraction and email synthesis.
+        </p>
+</div>
+<!-- 5-Card Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Screen 1 Card -->
+<div class="p-6 rounded-2xl bg-surface dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="w-10 h-10 rounded-xl bg-midnight-slate dark:bg-slate-800 flex items-center justify-center text-on-primary shadow-sm"><span class="font-headline-sm text-headline-sm font-bold text-white">01</span></div>
+<h3 class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-semibold">Welcome &amp; Frictionless Auth</h3>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400">
+              One-click Google authentication initializes local state. No credit card, no complex passwords, and zero external tracking on user activities.
+            </p>
+</div>
+<div class="pt-2 flex items-center gap-2 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="">Local Storage Sandboxing</span>
+</div>
+</div>
+<!-- Screen 2 Card -->
+<div class="p-6 rounded-2xl bg-surface dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="w-10 h-10 rounded-xl bg-midnight-slate dark:bg-slate-800 flex items-center justify-center text-on-primary shadow-sm"><span class="font-headline-sm text-headline-sm font-bold text-white">02</span></div>
+<h3 class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-semibold">Profile Setup &amp; Skill Memory</h3>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400">
+              Stores candidate credentials, university affiliations, and technical tags once. Never re-type your background across 100 job applications.
+            </p>
+</div>
+<div class="pt-2 flex items-center gap-2 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">memory</span>
+<span class="">Zero-Prompt Repetition</span>
+</div>
+</div>
+<!-- Screen 3 Card -->
+<div class="p-6 rounded-2xl bg-surface dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="w-10 h-10 rounded-xl bg-midnight-slate dark:bg-slate-800 flex items-center justify-center text-on-primary shadow-sm"><span class="font-headline-sm text-headline-sm font-bold text-white">03</span></div>
+<h3 class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-semibold">Automated Context Detection</h3>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400">
+              DOM parser actively sniffs job titles, hiring company, and recruiters. Displays the detected badge directly atop the compose canvas.
+            </p>
+</div>
+<div class="pt-2 flex items-center gap-2 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">hub</span>
+<span class="">Multi-Portal Compatibility</span>
+</div>
+</div>
+<!-- Screen 4 Card -->
+<div class="p-6 rounded-2xl bg-surface dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="w-10 h-10 rounded-xl bg-midnight-slate dark:bg-slate-800 flex items-center justify-center text-on-primary shadow-sm"><span class="font-headline-sm text-headline-sm font-bold text-white">04</span></div>
+<h3 class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-semibold">Gemini Shimmer Engine</h3>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400">
+              Sub-3 second streaming response via Gemini 1.5. Dynamic status indicators communicate processing steps so the user remains informed.
+            </p>
+</div>
+<div class="pt-2 flex items-center gap-2 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+<span class="">Dynamic Status Cues</span>
+</div>
+</div>
+<!-- Screen 5 Card (Spanning 2 cols on lg) -->
+<div class="p-6 rounded-2xl bg-surface dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-6 md:col-span-2">
+<div class="space-y-3 max-w-lg">
+<div class="w-10 h-10 rounded-xl bg-midnight-slate dark:bg-slate-800 flex items-center justify-center text-on-primary shadow-sm"><span class="font-headline-sm text-headline-sm font-bold text-white">05</span></div>
+<h3 class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-semibold">Draft Review &amp; 1-Click Dispatch to Gmail</h3>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400">
+              Full inline editing with character counts and project references. Click once to launch native Gmail Web Compose with receiver, subject, and body automatically populated.
+            </p>
+</div>
+<div class="shrink-0 flex flex-col sm:flex-row gap-3">
+<div class="p-4 rounded-xl bg-surface-container dark:bg-[#0f172a] dark:border dark:border-[#1e293b] flex flex-col items-center justify-center text-center">
+<span class="font-headline-sm text-headline-sm font-bold text-midnight-slate dark:text-white">100%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">Native Gmail Ready</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container dark:bg-[#0f172a] dark:border dark:border-[#1e293b] flex flex-col items-center justify-center text-center">
+<span class="font-headline-sm text-headline-sm font-bold text-emerald-dark dark:text-emerald-400">&lt; 3s</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">Copy &amp; Sent</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Context Detection Engine Matrix -->
+<section class="w-full py-16 lg:py-24 bg-surface dark:bg-[#0a0f1d] relative transition-colors">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-label-sm text-label-sm text-emerald-dark dark:text-emerald-400 font-bold uppercase tracking-wider">Intelligent Content Scraping</span>
+<h2 class="font-headline-lg text-headline-lg text-midnight-slate dark:text-white font-bold mt-1">Context Detection Matrix</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 max-w-md">
+          How PitchLeaf handles various browser tabs automatically via content scripts and URL matching rules.
+        </p>
+</div>
+<!-- Detection Matrix Table -->
+<div class="overflow-x-auto rounded-2xl bg-surface-container-lowest dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-midnight-slate dark:bg-[#0f172a] text-surface-bright font-label-md text-label-md"><th class="py-4 px-6 text-surface-bright">Domain / Source</th><th class="py-4 px-6 text-surface-bright">Detection Level</th><th class="py-4 px-6 text-surface-bright">Fields Extracted</th><th class="py-4 px-6 text-surface-bright">Extension Behavior</th></tr>
+</thead>
+<tbody class="divide-y divide-transparent dark:divide-[#1e293b] text-on-surface dark:text-slate-200 font-body-sm text-body-sm">
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-[#1a2644] transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-surface-container dark:bg-slate-800 flex items-center justify-center font-bold text-midnight-slate dark:text-white text-xs">LI</span>
+<div>
+<div class="font-semibold text-midnight-slate dark:text-white">LinkedIn Jobs</div>
+<div class="text-[11px] text-on-surface-variant dark:text-slate-400">linkedin.com/jobs/*</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 rounded-full bg-glass-mint-tint dark:bg-emerald-950/60 dark:border dark:border-emerald-800/40 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold">Full Context Extraction</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant dark:text-slate-400">Job Title, Company, Recruiter Name, Key Responsibilities, Required Tech Stack</td>
+<td class="py-4 px-6 font-semibold text-midnight-slate dark:text-white">Auto-populates Role Banner &amp; customized email opener</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-[#1a2644] transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-surface-container dark:bg-slate-800 flex items-center justify-center font-bold text-midnight-slate dark:text-white text-xs">WF</span>
+<div>
+<div class="font-semibold text-midnight-slate dark:text-white">Wellfound (AngelList)</div>
+<div class="text-[11px] text-on-surface-variant dark:text-slate-400">wellfound.com/jobs/*</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 rounded-full bg-glass-mint-tint dark:bg-emerald-950/60 dark:border dark:border-emerald-800/40 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold">Full Context Extraction</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant dark:text-slate-400">Founder details, Startup funding stage, Role requirements, Tech tags</td>
+<td class="py-4 px-6 font-semibold text-midnight-slate dark:text-white">Tailors founder-centric pitch focusing on velocity &amp; impact</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-[#1a2644] transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-surface-container dark:bg-slate-800 flex items-center justify-center font-bold text-midnight-slate dark:text-white text-xs">SW</span>
+<div>
+<div class="font-semibold text-midnight-slate dark:text-white">Swiggy / Tech Portals</div>
+<div class="text-[11px] text-on-surface-variant dark:text-slate-400">careers.*.com</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 rounded-full bg-glass-mint-tint dark:bg-emerald-950/60 dark:border dark:border-emerald-800/40 text-emerald-dark dark:text-emerald-400 font-label-sm text-label-sm font-semibold">Full Context Extraction</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant dark:text-slate-400">Hiring email (regex match), Role Title, Location, Dept requirement</td>
+<td class="py-4 px-6 font-semibold text-midnight-slate dark:text-white">Pre-fills recipient 'To' field &amp; subject tag lines</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-[#1a2644] transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-surface-container dark:bg-slate-800 flex items-center justify-center font-bold text-midnight-slate dark:text-white text-xs">IN</span>
+<div>
+<div class="font-semibold text-midnight-slate dark:text-white">Internshala &amp; Indeed</div>
+<div class="text-[11px] text-on-surface-variant dark:text-slate-400">internshala.com/*, indeed.com/*</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 rounded-full bg-surface-container dark:bg-slate-800 text-on-surface dark:text-slate-300 font-label-sm text-label-sm font-semibold">Partial DOM Parsing</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant dark:text-slate-400">Job Title, Stipend/Salary range, Company name</td>
+<td class="py-4 px-6 font-semibold text-midnight-slate dark:text-white">Creates focused student/intern pitch with custom projects</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 dark:hover:bg-[#1a2644] transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-surface-container dark:bg-slate-800 flex items-center justify-center font-bold text-midnight-slate dark:text-white text-xs">GM</span>
+<div>
+<div class="font-semibold text-midnight-slate dark:text-white">Gmail Inbox</div>
+<div class="text-[11px] text-on-surface-variant dark:text-slate-400">mail.google.com/*</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 rounded-full bg-surface-variant dark:bg-indigo-950/60 text-primary dark:text-primary-container font-label-sm text-label-sm font-semibold">Smart Reminder Nudge</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant dark:text-slate-400">Active thread subject &amp; sender context</td>
+<td class="py-4 px-6 font-semibold text-midnight-slate dark:text-white">Displays: "You're already in Gmail! Use me on job sites."</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Section 4: Brand & Visual Harmony Tokens -->
+<section class="w-full py-16 bg-surface-container-lowest dark:bg-[#0b1120] border-y border-transparent dark:border-[#1e293b] relative overflow-hidden transition-colors">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Visual Brand Emblem Feature -->
+<div class="lg:col-span-5 flex flex-col items-center justify-center p-8 rounded-2xl bg-surface dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-sm text-center space-y-4">
+<img alt="PitchLeaf Brand Mark" class="w-24 h-24 object-contain mx-auto drop-shadow-md" src="/logo.png"/>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-midnight-slate dark:text-white font-bold">Organic Precision</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400 mt-1">Corporate Modernism merged with Glassmorphic Tactility.</p>
+</div>
+</div>
+<!-- Token Palette Storytelling -->
+<div class="lg:col-span-7 space-y-5">
+<span class="font-label-sm text-label-sm text-emerald-dark dark:text-emerald-400 font-bold uppercase tracking-wider">Design Token Architecture</span>
+<h2 class="font-headline-lg text-headline-lg text-midnight-slate dark:text-white font-bold">
+            Built to harmonize with modern workplace tooling.
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-300 leading-relaxed">
+            The PitchLeaf extension uses crisp hairline borders and layered ambient shadows designed specifically for browser popups. Deep structural slates establish authority, while vivid emerald leaves signify momentum and growth.
+          </p>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+<div class="p-3.5 rounded-xl bg-surface dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-xs flex items-center gap-3">
+<div class="w-7 h-7 rounded-lg bg-primary-container shadow-xs"></div>
+<div>
+<p class="font-label-sm text-label-sm text-midnight-slate dark:text-white font-bold">#10B981</p>
+<p class="text-[11px] text-on-surface-variant dark:text-slate-400">Primary Mint Leaf</p>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-xs flex items-center gap-3">
+<div class="w-7 h-7 rounded-lg bg-midnight-slate dark:bg-slate-800 shadow-xs"></div>
+<div>
+<p class="font-label-sm text-label-sm text-midnight-slate dark:text-white font-bold">#0F172A</p>
+<p class="text-[11px] text-on-surface-variant dark:text-slate-400">Midnight Slate Envelope</p>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface dark:bg-[#131d36] dark:border dark:border-[#1e293b] shadow-xs flex items-center gap-3">
+<div class="w-7 h-7 rounded-lg bg-surface-canvas dark:bg-[#0a0f1d] dark:border dark:border-slate-700 shadow-xs"></div>
+<div>
+<p class="font-label-sm text-label-sm text-midnight-slate dark:text-white font-bold">#F8FAFC</p>
+<p class="text-[11px] text-on-surface-variant dark:text-slate-400">Base Level 0 Canvas</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Install Extension / Get Started Banner -->
+<section class="w-full py-16 lg:py-24 bg-surface dark:bg-[#0a0f1d] relative transition-colors" id="install">
+<div class="max-w-5xl mx-auto px-6 lg:px-12">
+<div class="p-8 sm:p-12 rounded-3xl bg-midnight-slate dark:bg-[#0f172a] text-surface-bright shadow-2xl dark:border dark:border-[#1e293b] relative overflow-hidden flex flex-col items-center text-center space-y-6">
+<!-- Background decorative blurs -->
+<div class="absolute -top-20 -left-20 w-80 h-80 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-20 -right-20 w-80 h-80 bg-tertiary/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-lowest/10 dark:bg-white/10 backdrop-blur-md">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm font-semibold">Manifest V3 · Chrome Web Store Certified</span>
+</div>
+<h2 class="font-display-lg text-display-lg font-bold max-w-2xl text-surface-bright">
+          Start sending personalized cold job pitches right now.
+        </h2>
+<p class="font-body-lg text-body-lg text-surface-container dark:text-slate-300 max-w-xl">
+          Install PitchLeaf in 10 seconds. Bring your own Gemini API key for free unlimited drafting, or use our instant cloud tier.
+        </p>
+<!-- Main Button & Badges -->
+<div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+<a class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-primary-container hover:bg-emerald-deep text-on-primary font-headline-sm text-[16px] font-bold shadow-lg hover:shadow-xl transition-all" href="#">
+<span class="material-symbols-outlined text-[24px]">download_for_offline</span>
+<span class="">Add to Chrome (Free Forever)</span>
+</a>
+</div>
+<!-- Social Proof Stats -->
+<div class="flex flex-wrap items-center justify-center gap-6 pt-4 text-surface-container dark:text-slate-400 font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">star</span>
+<span class="font-bold text-surface-bright">4.9 / 5.0</span> (1,200+ users)
+          </div>
+<span class="">•</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">bolt</span>
+<span class="">Gemini 1.5 Flash &amp; Pro Supported</span>
+</div>
+<span class="">•</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">security</span>
+<span class="">Zero Telemetry Guarantee</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Simulator Client Script -->
+<script>
+    let currentScreen = 1;
+    let loadingTimer = null;
+
+    // Dynamic User Profile State
+    let currentUserProfile = {
+      name: 'Priya Sharma',
+      email: 'priya@example.com',
+      status: 'Final year B.Tech CS @ VIT',
+      skills: 'React, TypeScript, Next.js, Tailwind, WebSockets',
+      background: 'Built a live real-time fleet delivery tracker handling 400 events/sec.'
+    };
+
+    function initUserProfile() {
+      // 1. Try reading logged-in user from parent window localStorage
+      try {
+        const storedUser = localStorage.getItem('pitchleaf_user') || window.parent?.localStorage?.getItem('pitchleaf_user');
+        if (storedUser) {
+          const u = JSON.parse(storedUser);
+          if (u.name) currentUserProfile.name = u.name;
+          if (u.email) currentUserProfile.email = u.email;
+          if (u.profile) {
+            if (u.profile.status) currentUserProfile.status = u.profile.status;
+            if (u.profile.skills) currentUserProfile.skills = u.profile.skills;
+            if (u.profile.background) currentUserProfile.background = u.profile.background;
+          }
+        }
+      } catch (e) {
+        console.log('Error reading logged in user:', e);
+      }
+
+      // 2. Also check if user customized profile in demo
+      try {
+        const savedDemo = localStorage.getItem('pitchleaf_demo_profile');
+        if (savedDemo) {
+          const p = JSON.parse(savedDemo);
+          currentUserProfile = { ...currentUserProfile, ...p };
+        }
+      } catch (e) {}
+
+      applyProfileToUI();
+    }
+
+    function applyProfileToUI() {
+      // Populate Profile form inputs (Screen 2)
+      const nameInput = document.getElementById('profile-name-input');
+      const statusInput = document.getElementById('profile-status-input');
+      const skillsInput = document.getElementById('profile-skills-input');
+      const bioInput = document.getElementById('profile-bio-input');
+
+      if (nameInput) nameInput.value = currentUserProfile.name;
+      if (statusInput) statusInput.value = currentUserProfile.status;
+      if (skillsInput) skillsInput.value = currentUserProfile.skills;
+      if (bioInput) bioInput.value = currentUserProfile.background;
+
+      // Update Settings display (Screen 6)
+      const avatar = document.getElementById('settings-avatar');
+      if (avatar) {
+        const initials = currentUserProfile.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        avatar.innerText = initials || 'PL';
+      }
+      const nameDisp = document.getElementById('settings-name-display');
+      if (nameDisp) nameDisp.innerText = currentUserProfile.name;
+      const emailDisp = document.getElementById('settings-email-display');
+      if (emailDisp) emailDisp.innerText = currentUserProfile.email;
+    }
+
+    function saveUserProfileAndContinue() {
+      const nameInput = document.getElementById('profile-name-input');
+      const statusInput = document.getElementById('profile-status-input');
+      const skillsInput = document.getElementById('profile-skills-input');
+      const bioInput = document.getElementById('profile-bio-input');
+
+      if (nameInput && nameInput.value.trim()) currentUserProfile.name = nameInput.value.trim();
+      if (statusInput && statusInput.value.trim()) currentUserProfile.status = statusInput.value.trim();
+      if (skillsInput && skillsInput.value.trim()) currentUserProfile.skills = skillsInput.value.trim();
+      if (bioInput && bioInput.value.trim()) currentUserProfile.background = bioInput.value.trim();
+
+      // Persist locally
+      localStorage.setItem('pitchleaf_demo_profile', JSON.stringify(currentUserProfile));
+      applyProfileToUI();
+
+      // Also persist to DB if user is logged in
+      try {
+        fetch('/api/profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: currentUserProfile.name,
+            email: currentUserProfile.email,
+            status: currentUserProfile.status,
+            skills: currentUserProfile.skills,
+            background: currentUserProfile.background
+          })
+        }).catch(e => console.log(e));
+      } catch (err) {}
+
+      setScreen(3);
+    }
+
+    // Run on load
+    document.addEventListener('DOMContentLoaded', initUserProfile);
+    window.addEventListener('load', initUserProfile);
+
+    // Dark Mode Controller
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    const themeIcon = document.getElementById('theme-toggle-icon');
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        if (themeIcon) themeIcon.textContent = 'light_mode';
+        if (darkModeToggle) darkModeToggle.title = 'Switch to Light Mode';
+      } else {
+        document.documentElement.classList.remove('dark');
+        if (themeIcon) themeIcon.textContent = 'dark_mode';
+        if (darkModeToggle) darkModeToggle.title = 'Switch to Dark Mode';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('pitchleaf-theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      applyTheme(true);
+    } else {
+      applyTheme(false);
+    }
+
+    if (darkModeToggle) {
+      darkModeToggle.addEventListener('click', () => {
+        const isCurrentlyDark = document.documentElement.classList.contains('dark');
+        const nextDark = !isCurrentlyDark;
+        applyTheme(nextDark);
+        localStorage.setItem('pitchleaf-theme', nextDark ? 'dark' : 'light');
+      });
+    }
+
+    function setScreen(screenIndex) {
+      currentScreen = screenIndex;
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById('screen-' + i);
+        if (el) el.classList.add('hidden');
+        const tab = document.getElementById('tab-' + i);
+        if (tab) {
+          tab.classList.remove('bg-surface-card', 'text-midnight-slate', 'dark:bg-[#1e293b]', 'dark:text-white', 'shadow-xs');
+          tab.classList.add('text-on-surface-variant', 'dark:text-slate-400');
+        }
+      }
+
+      const activeEl = document.getElementById('screen-' + screenIndex);
+      if (activeEl) activeEl.classList.remove('hidden');
+
+      const activeTab = document.getElementById('tab-' + screenIndex);
+      if (activeTab) {
+        activeTab.classList.remove('text-on-surface-variant', 'dark:text-slate-400');
+        activeTab.classList.add('bg-surface-card', 'text-midnight-slate', 'dark:bg-[#1e293b]', 'dark:text-white', 'shadow-xs');
+      }
+
+      if (loadingTimer) clearTimeout(loadingTimer);
+    }
+
+    async function startAiGeneration() {
+      // Refresh current profile from inputs in case user changed them
+      const nameInput = document.getElementById('profile-name-input');
+      const statusInput = document.getElementById('profile-status-input');
+      const skillsInput = document.getElementById('profile-skills-input');
+      const bioInput = document.getElementById('profile-bio-input');
+
+      if (nameInput && nameInput.value.trim()) currentUserProfile.name = nameInput.value.trim();
+      if (statusInput && statusInput.value.trim()) currentUserProfile.status = statusInput.value.trim();
+      if (skillsInput && skillsInput.value.trim()) currentUserProfile.skills = skillsInput.value.trim();
+      if (bioInput && bioInput.value.trim()) currentUserProfile.background = bioInput.value.trim();
+
+      setScreen(4);
+
+      const cueElement = document.getElementById('loading-cue');
+      const profileCue = document.getElementById('loading-profile-cue');
+      if (profileCue) {
+        profileCue.innerText = 'Aligning ' + currentUserProfile.name + ' (' + currentUserProfile.status + ') with hiring guidelines...';
+      }
+
+      const cues = [
+        'Reading job requirements & matching skills...',
+        'Personalizing to ' + currentUserProfile.name + '...',
+        'Calling PitchLeaf AI engine...',
+        'Polishing pitch tone & links...'
+      ];
+      let cueIndex = 0;
+      
+      const interval = setInterval(() => {
+        cueIndex = (cueIndex + 1) % cues.length;
+        if (cueElement) {
+          cueElement.innerText = cues[cueIndex];
+        }
+      }, 600);
+
+      const recipientEmail = document.getElementById('demo-recipient-email')?.value || 'hr@swiggy.in';
+      const purpose = document.getElementById('demo-purpose')?.value || 'Applying for React Dev internship';
+      const role = 'React Dev Intern';
+      const company = 'Swiggy';
+
+      let generatedSubject = 'Application for ' + role + ' — ' + currentUserProfile.name;
+      let generatedBody = "Hi " + company + " Hiring Team,\n\nI noticed your opening for the " + role + " role. As a " + currentUserProfile.status + " with hands-on experience in " + currentUserProfile.skills + ", I'd love to contribute to your team.\n\n" + purpose + "\n\nBest regards,\n" + currentUserProfile.name;
+
+      try {
+        let response = null;
+
+        // 1. Try FastAPI backend
+        try {
+          const res = await fetch('http://localhost:8000/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              userProfile: {
+                name: currentUserProfile.name,
+                status: currentUserProfile.status,
+                skills: currentUserProfile.skills,
+                background: currentUserProfile.background
+              },
+              recipientEmail,
+              roleContext: role,
+              companyContext: company,
+              purpose,
+              tone: 'professional'
+            })
+          });
+          if (res.ok) response = await res.json();
+        } catch (e) {
+          console.log('FastAPI not directly reachable, attempting Next.js route...');
+        }
+
+        // 2. Try Next.js API
+        if (!response) {
+          try {
+            const res = await fetch('/api/email/generate', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                userEmail: currentUserProfile.email,
+                recipientEmail,
+                roleContext: role,
+                companyContext: company,
+                purpose,
+                tone: 'professional'
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (data.draft) response = data.draft;
+            }
+          } catch (e) {
+            console.log('Next.js API error:', e);
+          }
+        }
+
+        if (response && response.subject && response.body) {
+          generatedSubject = response.subject;
+          generatedBody = response.body;
+        }
+      } catch (err) {
+        console.error('Error generating AI pitch:', err);
+      } finally {
+        clearInterval(interval);
+        
+        // Update DOM in Screen 5
+        const subjElem = document.getElementById('demo-output-subject');
+        if (subjElem) subjElem.innerText = generatedSubject;
+
+        const bodyElem = document.getElementById('demo-output-body');
+        if (bodyElem) {
+          bodyElem.innerHTML = '';
+          const p = document.createElement('p');
+          p.innerText = generatedBody;
+          bodyElem.appendChild(p);
+        }
+
+        // Update 1-Click Gmail Button
+        const gmailBtn = document.getElementById('demo-gmail-btn');
+        if (gmailBtn) {
+          gmailBtn.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(recipientEmail) + '&su=' + encodeURIComponent(generatedSubject) + '&body=' + encodeURIComponent(generatedBody);
+        }
+
+        setScreen(5);
+      }
+    }
+
+    function stepThroughExtension() {
+      let next = currentScreen + 1;
+      if (next > 5) next = 1;
+      if (next === 4) {
+        startAiGeneration();
+      } else {
+        setScreen(next);
+      }
+    }
+
+    function resetFlow() {
+      setScreen(1);
+    }
+
+    function openDemoGmail(e) {
+      e.preventDefault();
+      const to = document.getElementById('demo-recipient-email')?.value || 'hr@swiggy.in';
+      const su = document.getElementById('demo-output-subject')?.innerText || '';
+      const bodyEl = document.getElementById('demo-output-body');
+      const body = bodyEl ? bodyEl.innerText : '';
+      const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
+      window.open(url, '_blank');
+    }
+
+    function copyDraftSuccess(btn) {
+      const label = document.getElementById('copy-btn-label');
+      if (label) {
+        const original = label.innerText;
+        label.innerText = 'Copied to Clipboard!';
+        btn.classList.add('bg-glass-mint-tint', 'text-emerald-dark', 'dark:text-emerald-400');
+        setTimeout(() => {
+          label.innerText = original;
+          btn.classList.remove('bg-glass-mint-tint', 'text-emerald-dark', 'dark:text-emerald-400');
+        }, 1800);
+      }
+    }
+  </script>
+</body></html>
