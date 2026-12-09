@@ -835,6 +835,10 @@
       } catch (e) {}
 
       applyProfileToUI();
+      const provEl = document.getElementById('settings-api-provider');
+      const keyEl = document.getElementById('settings-api-key');
+      if (provEl) provEl.value = localStorage.getItem('pitchleaf_api_provider') || 'groq';
+      if (keyEl) keyEl.value = localStorage.getItem('pitchleaf_api_key') || '';
     }
 
     function applyProfileToUI() {
@@ -928,6 +932,14 @@
         applyTheme(nextDark);
         localStorage.setItem('pitchleaf-theme', nextDark ? 'dark' : 'light');
       });
+    }
+
+    function saveApiSettings() {
+      const prov = document.getElementById('settings-api-provider')?.value || 'groq';
+      const key = document.getElementById('settings-api-key')?.value?.trim() || '';
+      localStorage.setItem('pitchleaf_api_provider', prov);
+      localStorage.setItem('pitchleaf_api_key', key);
+      setScreen(3);
     }
 
     function setScreen(screenIndex) {

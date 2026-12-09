@@ -224,6 +224,13 @@ async function loadStoredPersona() {
     }
   }
 
+  const savedProvider = localStorage.getItem("pitchleaf-api-provider") || "groq";
+  const savedKey = localStorage.getItem("pitchleaf-api-key") || "";
+  const provEl = document.getElementById("apiProvider");
+  const keyEl = document.getElementById("personalApiKey");
+  if (provEl) provEl.value = savedProvider;
+  if (keyEl) keyEl.value = savedKey;
+
   // Also attempt to sync with the active session in PitchLeaf Web App
   try {
     const res = await fetch("http://localhost:3000/api/profile");
@@ -285,6 +292,10 @@ function setupEventListeners() {
       background: document.getElementById("personaBackground").value,
     };
     localStorage.setItem("pitchleaf-persona", JSON.stringify(currentPersona));
+    const prov = document.getElementById("apiProvider")?.value || "groq";
+    const key = document.getElementById("personalApiKey")?.value?.trim() || "";
+    localStorage.setItem("pitchleaf-api-provider", prov);
+    localStorage.setItem("pitchleaf-api-key", key);
     showView("viewCompose");
   });
 
@@ -366,7 +377,9 @@ async function handleGenerate() {
     companyContext: company,
     purpose,
     tone: selectedTone,
-    requirementsContext: currentContext.description || ""
+    requirementsContext: currentContext.description || "",
+    apiProvider: localStorage.getItem("pitchleaf-api-provider") || "groq",
+    apiKey: localStorage.getItem("pitchleaf-api-key") || ""
   };
 
   try {
