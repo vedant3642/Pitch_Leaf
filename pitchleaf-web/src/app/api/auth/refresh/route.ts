@@ -8,9 +8,14 @@ import {
   setAuthCookies,
   clearAuthCookies,
 } from '@/lib/jwt';
+import { rateLimit, requireSameOrigin } from '@/lib/api-security';
 
 export async function POST(req: NextRequest) {
   try {
+    const originError = requireSameOrigin(req);
+    if (originError) return originError;
+    const limited = rateLimit(req, 'refresh', 20, 15 * 60 * 1000);
+    if (limited) return limited;
     const refreshToken = req.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
 
     if (!refreshToken) {
@@ -58,7 +63,7 @@ export async function POST(req: NextRequest) {
     setAuthCookies(response, newAccessToken, newRefreshToken);
     return response;
   } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message || 'Refresh failed' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Refresh failed' }, { status: 500 });
   }
 }
 

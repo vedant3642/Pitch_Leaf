@@ -1,91 +1,40 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { generateEmailWithLocalLLM } from '@/lib/llm';
+import { isAuthError, rateLimit, requireAuth, requireSameOrigin } from '@/lib/api-security';
+import { generateEmailSchema } from '@/lib/validation';
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const {
-      userEmail = 'priya@example.com',
-      recipientEmail,
-      purpose,
-      tone = 'professional',
-      roleContext,
-      companyContext,
-      requirementsContext
-    } = body;
+    const originError = requireSameOrigin(request);
+    if (originError) return originError;
+    const limited = rateLimit(request, 'email-generate', 10, 15 * 60 * 1000);
+    if (limited) return limited;
+    const auth = await requireAuth(request);
+    if (isAuthError(auth)) return auth;
+    const parsed = generateEmailSchema.safeParse(await request.json());
+    if (!parsed.success) return NextResponse.json({ success: false, error: parsed.error.issues[0]?.message || 'Invalid generation request' }, { status: 400 });
 
-    if (!recipientEmail) {
-      return NextResponse.json({ success: false, error: 'Recipient email is required' }, { status: 400 });
+    const user = await prisma.user.findUnique({ where: { id: auth.userId }, include: { profile: true } });
+    if (!user) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    const endpoint = process.env.LOCAL_LLM_ENDPOINT;
+    if (!endpoint) {
+      console.error('LOCAL_LLM_ENDPOINT is not configured');
+      return NextResponse.json({ success: false, error: 'Email service is not configured' }, { status: 503 });
     }
 
-    // Fetch user and profile from DB for personalization
-    const user = await prisma.user.findUnique({
-      where: { email: userEmail.toLowerCase() },
-      include: { profile: true },
-    });
-
-    const profileData = user?.profile
-      ? {
-          name: user.name,
-          email: user.email,
-          status: user.profile.status,
-          skills: user.profile.skills,
-          background: user.profile.background,
-        }
-      : {
-          name: 'Priya Sharma',
-          email: userEmail,
-          status: 'Final year B.Tech CSE student at VIT',
-          skills: 'React, Node.js, TypeScript, Python',
-          background: 'Passionate about building fast, web-scale user experiences and AI applications.',
-        };
-
-    // Fetch config for local LLM if stored
-    const llmConfig = await prisma.llmConfig.findUnique({
-      where: { id: 'default' },
-    });
-
-    const endpoint = llmConfig?.endpoint || process.env.LOCAL_LLM_ENDPOINT || 'http://localhost:8000';
-    const model = llmConfig?.modelName || process.env.LOCAL_LLM_MODEL || 'qwen2.5:7b';
-
-    // Generate draft using local model service
+    const input = parsed.data;
     const generated = await generateEmailWithLocalLLM({
-      userProfile: profileData as any,
-      recipientEmail,
-      purpose,
-      tone,
-      roleContext,
-      companyContext,
-      requirementsContext,
-    }, endpoint, model);
-
-    // Save generated draft into history DB
-    const draft = await prisma.draft.create({
-      data: {
-        userId: user?.id,
-        recipientEmail,
-        subject: generated.subject,
-        body: generated.body,
-        tone,
-        purpose,
-        roleContext,
-        companyContext,
-      },
-    });
-
-    return NextResponse.json({
-      success: true,
-      draft: {
-        id: draft.id,
-        subject: draft.subject,
-        body: draft.body,
-        recipientEmail: draft.recipientEmail,
-        tone: draft.tone,
-        createdAt: draft.createdAt,
-      }
-    });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+      userProfile: user.profile ? { name: user.name, status: user.profile.status, skills: user.profile.skills, background: user.profile.background } : null,
+      ...input,
+    }, endpoint, user.id);
+    const draft = await prisma.draft.create({ data: {
+      userId: user.id, recipientEmail: input.recipientEmail, subject: generated.subject, body: generated.body,
+      tone: input.tone, purpose: input.purpose, roleContext: input.roleContext, companyContext: input.companyContext,
+    } });
+    return NextResponse.json({ success: true, draft });
+  } catch (error) {
+    console.error('Email generation error:', error);
+    return NextResponse.json({ success: false, error: 'Unable to generate an email right now' }, { status: 502 });
   }
 }

@@ -23,8 +23,8 @@
     "scripting"
   ],
   "host_permissions": [
-    "http://localhost:3000/*",
-    "http://localhost:8000/*",
+    "https://pitch-leaf.vercel.app/*",
+    "https://pitch-leaf-backend.onrender.com/*",
     "*://*/*"
   ],
   "content_scripts": [

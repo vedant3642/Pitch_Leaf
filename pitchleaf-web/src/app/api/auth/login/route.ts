@@ -2,14 +2,21 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
 import { signAccessToken, signRefreshToken, setAuthCookies } from '@/lib/jwt';
+import { rateLimit, requireSameOrigin } from '@/lib/api-security';
+import { credentialsSchema } from '@/lib/validation';
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, password } = await req.json();
+    const originError = requireSameOrigin(req);
+    if (originError) return originError;
+    const limited = rateLimit(req, 'login', 5, 15 * 60 * 1000);
+    if (limited) return limited;
+    const parsed = credentialsSchema.safeParse(await req.json());
 
-    if (!email || !password) {
-      return NextResponse.json({ success: false, error: 'Email and password are required' }, { status: 400 });
+    if (!parsed.success) {
+      return NextResponse.json({ success: false, error: 'Invalid email or password format' }, { status: 400 });
     }
+    const { email, password } = parsed.data;
 
     const user = await prisma.user.findUnique({
       where: { email: email.toLowerCase() },
@@ -51,6 +58,6 @@ export async function POST(req: NextRequest) {
     return response;
   } catch (error: any) {
     console.error('Login error:', error);
-    return NextResponse.json({ success: false, error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
   }
 }

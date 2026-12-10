@@ -2,14 +2,21 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
 import { signAccessToken, signRefreshToken, setAuthCookies } from '@/lib/jwt';
+import { rateLimit, requireSameOrigin } from '@/lib/api-security';
+import { signupSchema } from '@/lib/validation';
 
 export async function POST(req: NextRequest) {
   try {
-    const { name, email, password, status, skills, background } = await req.json();
+    const originError = requireSameOrigin(req);
+    if (originError) return originError;
+    const limited = rateLimit(req, 'signup', 3, 60 * 60 * 1000);
+    if (limited) return limited;
+    const parsed = signupSchema.safeParse(await req.json());
 
-    if (!name || !email || !password) {
-      return NextResponse.json({ success: false, error: 'Name, email, and password are required' }, { status: 400 });
+    if (!parsed.success) {
+      return NextResponse.json({ success: false, error: parsed.error.issues[0]?.message || 'Invalid signup details' }, { status: 400 });
     }
+    const { name, email, password, status, skills, background } = parsed.data;
 
     const existing = await prisma.user.findUnique({
       where: { email: email.toLowerCase() },
@@ -63,6 +70,6 @@ export async function POST(req: NextRequest) {
     return response;
   } catch (error: any) {
     console.error('Signup error:', error);
-    return NextResponse.json({ success: false, error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
   }
 }

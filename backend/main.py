@@ -1,8 +1,10 @@
 import os
 import json
 import logging
+import hmac
+import time
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
@@ -17,13 +19,15 @@ app = FastAPI(
     version="2.0.0"
 )
 
-# CORS configuration
+# The browser never needs to call this service directly. The Vercel API route
+# authenticates the user, then calls this service with an internal shared key.
+ALLOWED_ORIGINS = [origin.strip() for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if origin.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["POST", "GET"],
+    allow_headers=["Content-Type", "X-Internal-Api-Key", "X-PitchLeaf-User-Id"],
 )
 
 # Read environment variables
@@ -34,6 +38,10 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_MODEL = os.getenv("LOCAL_LLM_MODEL", "qwen2.5:7b")
+INTERNAL_API_KEY = os.getenv("INTERNAL_API_KEY", "")
+RATE_LIMIT_WINDOW_SECONDS = 15 * 60
+RATE_LIMIT_MAX_REQUESTS = 30
+rate_limit_store: dict[str, tuple[int, float]] = {}
 
 
 class UserProfile(BaseModel):
@@ -51,8 +59,6 @@ class EmailGenerateRequest(BaseModel):
     roleContext: Optional[str] = None
     companyContext: Optional[str] = None
     requirementsContext: Optional[str] = None
-    apiProvider: Optional[str] = None  # "groq" | "gemini" | "ollama"
-    apiKey: Optional[str] = None       # Optional user-supplied API key
 
 
 class EmailGenerateResponse(BaseModel):
@@ -64,9 +70,24 @@ class EmailGenerateResponse(BaseModel):
 def health_check():
     return {
         "status": "healthy",
-        "default_provider": DEFAULT_PROVIDER,
-        "groq_configured": bool(DEFAULT_GROQ_API_KEY),
     }
+
+
+def require_internal_access(request: Request) -> None:
+    """Reject direct/public calls: provider credentials must stay server-side."""
+    supplied_key = request.headers.get("x-internal-api-key", "")
+    if not INTERNAL_API_KEY or not hmac.compare_digest(supplied_key, INTERNAL_API_KEY):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+    now = time.monotonic()
+    rate_key = request.headers.get("x-pitchleaf-user-id") or request.headers.get("x-forwarded-for", "unknown").split(",")[0].strip()
+    count, reset_at = rate_limit_store.get(rate_key, (0, now + RATE_LIMIT_WINDOW_SECONDS))
+    if reset_at <= now:
+        count, reset_at = 0, now + RATE_LIMIT_WINDOW_SECONDS
+    count += 1
+    rate_limit_store[rate_key] = (count, reset_at)
+    if count > RATE_LIMIT_MAX_REQUESTS:
+        raise HTTPException(status_code=429, detail="Too many requests")
 
 
 def parse_llm_json(raw_text: str, role: str, sender_name: str) -> dict:
@@ -150,7 +171,8 @@ async def call_ollama(prompt: str) -> str:
 
 
 @app.post("/api/generate", response_model=EmailGenerateResponse)
-async def generate_email(req: EmailGenerateRequest):
+async def generate_email(req: EmailGenerateRequest, request: Request):
+    require_internal_access(request)
     logger.info(f"Received email generation request for recipient: {req.recipientEmail}")
 
     sender_name = req.userProfile.name if req.userProfile else "Applicant"
@@ -186,19 +208,18 @@ INSTRUCTIONS:
 - Return ONLY a JSON object with two string keys: "subject" and "body".
 """
 
-    provider = (req.apiProvider or DEFAULT_PROVIDER).lower().strip()
-    user_key = (req.apiKey or "").strip()
+    provider = DEFAULT_PROVIDER
 
     try:
         if provider == "gemini":
-            key = user_key or DEFAULT_GEMINI_API_KEY
+            key = DEFAULT_GEMINI_API_KEY
             if not key:
                 raise HTTPException(status_code=400, detail="Gemini API key is required.")
             raw = await call_gemini(prompt, key)
         elif provider == "ollama":
             raw = await call_ollama(prompt)
         else:
-            key = user_key or DEFAULT_GROQ_API_KEY
+            key = DEFAULT_GROQ_API_KEY
             if not key:
                 raise HTTPException(status_code=400, detail="Groq API key is required.")
             raw = await call_groq(prompt, key)

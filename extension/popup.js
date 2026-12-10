@@ -224,16 +224,9 @@ async function loadStoredPersona() {
     }
   }
 
-  const savedProvider = localStorage.getItem("pitchleaf-api-provider") || "groq";
-  const savedKey = localStorage.getItem("pitchleaf-api-key") || "";
-  const provEl = document.getElementById("apiProvider");
-  const keyEl = document.getElementById("personalApiKey");
-  if (provEl) provEl.value = savedProvider;
-  if (keyEl) keyEl.value = savedKey;
-
   // Also attempt to sync with the active session in PitchLeaf Web App
   try {
-    const res = await fetch("http://localhost:3000/api/profile");
+    const res = await fetch("https://pitch-leaf.vercel.app/api/profile");
     if (res.ok) {
       const data = await res.json();
       if (data.success && data.profile && data.profile.name && data.profile.id !== "default") {
@@ -261,7 +254,7 @@ function setupEventListeners() {
   const openWebBtn = document.getElementById("openWebAppBtn");
   if (openWebBtn) {
     openWebBtn.addEventListener("click", () => {
-      chrome.tabs.create({ url: "http://localhost:3000" });
+      chrome.tabs.create({ url: "https://pitch-leaf.vercel.app" });
     });
   }
 
@@ -292,10 +285,7 @@ function setupEventListeners() {
       background: document.getElementById("personaBackground").value,
     };
     localStorage.setItem("pitchleaf-persona", JSON.stringify(currentPersona));
-    const prov = document.getElementById("apiProvider")?.value || "groq";
-    const key = document.getElementById("personalApiKey")?.value?.trim() || "";
-    localStorage.setItem("pitchleaf-api-provider", prov);
-    localStorage.setItem("pitchleaf-api-key", key);
+    // Provider credentials are intentionally never stored in extension storage.
     showView("viewCompose");
   });
 
@@ -378,8 +368,6 @@ async function handleGenerate() {
     purpose,
     tone: selectedTone,
     requirementsContext: currentContext.description || "",
-    apiProvider: localStorage.getItem("pitchleaf-api-provider") || "groq",
-    apiKey: localStorage.getItem("pitchleaf-api-key") || ""
   };
 
   try {
@@ -387,7 +375,7 @@ async function handleGenerate() {
 
     // Try FastAPI Backend (port 8000)
     try {
-      const res = await fetch("http://localhost:8000/api/generate", {
+      const res = await fetch("https://pitch-leaf-backend.onrender.com/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -402,7 +390,7 @@ async function handleGenerate() {
     // Fallback: Next.js API route (port 3000)
     if (!result) {
       try {
-        const res = await fetch("http://localhost:3000/api/email/generate", {
+        const res = await fetch("https://pitch-leaf.vercel.app/api/email/generate", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

@@ -8,9 +8,12 @@ import {
   signAccessToken,
   ACCESS_TOKEN_MAX_AGE,
 } from '@/lib/jwt';
+import { rateLimit } from '@/lib/api-security';
 
 export async function GET(req: NextRequest) {
   try {
+    const limited = rateLimit(req, 'auth-me', 60, 15 * 60 * 1000);
+    if (limited) return limited;
     const accessToken = req.cookies.get(ACCESS_TOKEN_COOKIE)?.value;
     const refreshToken = req.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
 
@@ -67,6 +70,7 @@ export async function GET(req: NextRequest) {
       response.cookies.set(ACCESS_TOKEN_COOKIE, newAccessToken, {
         httpOnly: true,
         sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
         path: '/',
         maxAge: ACCESS_TOKEN_MAX_AGE,
       });
@@ -74,6 +78,6 @@ export async function GET(req: NextRequest) {
 
     return response;
   } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
   }
 }

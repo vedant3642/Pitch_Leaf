@@ -1,12 +1,18 @@
 import { SignJWT, jwtVerify } from 'jose';
 import { NextResponse } from 'next/server';
 
-const ACCESS_SECRET = new TextEncoder().encode(
-  process.env.JWT_ACCESS_SECRET || 'pitchleaf-access-secret-change-in-production'
-);
-const REFRESH_SECRET = new TextEncoder().encode(
-  process.env.JWT_REFRESH_SECRET || 'pitchleaf-refresh-secret-change-in-production'
-);
+function jwtSecret(name: 'JWT_ACCESS_SECRET' | 'JWT_REFRESH_SECRET', developmentFallback: string) {
+  const value = process.env[name];
+  if (value) return new TextEncoder().encode(value);
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error(`${name} must be configured in production`);
+  }
+  return new TextEncoder().encode(developmentFallback);
+}
+
+const ACCESS_SECRET = jwtSecret('JWT_ACCESS_SECRET', 'development-only-access-secret');
+const REFRESH_SECRET = jwtSecret('JWT_REFRESH_SECRET', 'development-only-refresh-secret');
+const isProduction = process.env.NODE_ENV === 'production';
 
 export const ACCESS_TOKEN_COOKIE = 'pitchleaf_access_token';
 export const REFRESH_TOKEN_COOKIE = 'pitchleaf_refresh_token';
@@ -67,6 +73,7 @@ export function setAuthCookies(
   response.cookies.set(ACCESS_TOKEN_COOKIE, accessToken, {
     httpOnly: true,
     sameSite: 'lax',
+    secure: isProduction,
     path: '/',
     maxAge: ACCESS_TOKEN_MAX_AGE,
   });
@@ -74,6 +81,7 @@ export function setAuthCookies(
   response.cookies.set(REFRESH_TOKEN_COOKIE, refreshToken, {
     httpOnly: true,
     sameSite: 'lax',
+    secure: isProduction,
     path: '/',
     maxAge: REFRESH_TOKEN_MAX_AGE,
   });
@@ -83,6 +91,7 @@ export function clearAuthCookies(response: NextResponse) {
   response.cookies.set(ACCESS_TOKEN_COOKIE, '', {
     httpOnly: true,
     sameSite: 'lax',
+    secure: isProduction,
     path: '/',
     maxAge: 0,
   });
@@ -90,6 +99,7 @@ export function clearAuthCookies(response: NextResponse) {
   response.cookies.set(REFRESH_TOKEN_COOKIE, '', {
     httpOnly: true,
     sameSite: 'lax',
+    secure: isProduction,
     path: '/',
     maxAge: 0,
   });
