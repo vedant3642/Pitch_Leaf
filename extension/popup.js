@@ -15,6 +15,7 @@ let currentPersona = {
 };
 
 let selectedTone = "professional";
+let personaSkillTags = currentPersona.skills.split(",").map((skill) => skill.trim()).filter(Boolean);
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
@@ -43,6 +44,46 @@ function applyTheme(isDark) {
     if (sunIcon) sunIcon.classList.add("hidden");
     if (moonIcon) moonIcon.classList.remove("hidden");
   }
+}
+
+function renderSkillTags() {
+  const container = document.getElementById("personaSkillsTags");
+  if (!container) return;
+  container.innerHTML = "";
+  personaSkillTags.forEach((skill) => {
+    const tag = document.createElement("span");
+    tag.className = "skill-tag";
+    tag.textContent = skill;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", `Remove ${skill}`);
+    remove.addEventListener("click", () => {
+      personaSkillTags = personaSkillTags.filter((item) => item !== skill);
+      renderSkillTags();
+    });
+    tag.appendChild(remove);
+    container.appendChild(tag);
+  });
+}
+
+function addPersonaSkill() {
+  const input = document.getElementById("personaSkillInput");
+  if (!input) return;
+  const skill = input.value.trim().replace(/,$/, "");
+  if (skill && !personaSkillTags.some((item) => item.toLowerCase() === skill.toLowerCase())) {
+    personaSkillTags.push(skill);
+    renderSkillTags();
+  }
+  input.value = "";
+}
+
+function setPersonaForm() {
+  document.getElementById("personaName").value = currentPersona.name || "";
+  document.getElementById("personaStatus").value = currentPersona.status || "";
+  document.getElementById("personaBackground").value = currentPersona.background || "";
+  personaSkillTags = (currentPersona.skills || "").split(",").map((skill) => skill.trim()).filter(Boolean);
+  renderSkillTags();
 }
 
 // Injected fallback function to directly execute on tab if message fails
@@ -215,10 +256,7 @@ async function loadStoredPersona() {
   if (saved) {
     try {
       currentPersona = JSON.parse(saved);
-      document.getElementById("personaName").value = currentPersona.name;
-      document.getElementById("personaStatus").value = currentPersona.status;
-      document.getElementById("personaSkills").value = currentPersona.skills;
-      document.getElementById("personaBackground").value = currentPersona.background;
+      setPersonaForm();
     } catch (e) {
       console.log(e);
     }
@@ -236,16 +274,14 @@ async function loadStoredPersona() {
           skills: data.profile.skills || currentPersona.skills,
           background: data.profile.background || currentPersona.background
         };
-        document.getElementById("personaName").value = currentPersona.name;
-        document.getElementById("personaStatus").value = currentPersona.status;
-        document.getElementById("personaSkills").value = currentPersona.skills;
-        document.getElementById("personaBackground").value = currentPersona.background;
+        setPersonaForm();
         localStorage.setItem("pitchleaf-persona", JSON.stringify(currentPersona));
       }
     }
   } catch (err) {
     // Web app might be idle
   }
+  setPersonaForm();
 }
 
 // 4. Event listeners
@@ -272,6 +308,7 @@ function setupEventListeners() {
 
   // Settings / Persona Views
   document.getElementById("settingsBtn").addEventListener("click", () => {
+    setPersonaForm();
     showView("viewSettings");
   });
   document.getElementById("closeSettingsBtn").addEventListener("click", () => {
@@ -281,12 +318,16 @@ function setupEventListeners() {
     currentPersona = {
       name: document.getElementById("personaName").value,
       status: document.getElementById("personaStatus").value,
-      skills: document.getElementById("personaSkills").value,
+      skills: personaSkillTags.join(", "),
       background: document.getElementById("personaBackground").value,
     };
     localStorage.setItem("pitchleaf-persona", JSON.stringify(currentPersona));
     // Provider credentials are intentionally never stored in extension storage.
     showView("viewCompose");
+  });
+  document.getElementById("addPersonaSkillBtn").addEventListener("click", addPersonaSkill);
+  document.getElementById("personaSkillInput").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === ",") { event.preventDefault(); addPersonaSkill(); }
   });
 
   // Tone Buttons

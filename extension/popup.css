@@ -169,6 +169,53 @@ main {
   margin-bottom: 10px;
 }
 
+.profile-section-title {
+  margin: 14px 0 7px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-section-title:first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 4px;
+  margin-bottom: 7px;
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--primary-border);
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 7px;
+}
+
+.skill-tag button, .add-skill-btn {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.skill-tag button { background: transparent; color: inherit; font-size: 13px; line-height: 10px; }
+.skill-entry-row { display: flex; gap: 6px; }
+.skill-entry-row input { min-width: 0; flex: 1; }
+.add-skill-btn { border-radius: 8px; background: var(--primary-light); color: var(--primary); padding: 0 10px; font-size: 11px; font-weight: 700; }
+
 .form-label {
   display: block;
   font-size: 11px;

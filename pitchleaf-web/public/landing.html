@@ -1115,6 +1115,16 @@
       window.open(url, '_blank');
     }
 
+    // Google OAuth is not configured for this deployment, so do not show an
+    // authentication option that cannot complete. Authentication is handled by
+    // the host landing page instead.
+    document.querySelectorAll('button').forEach((button) => {
+      if (button.textContent && button.textContent.includes('Continue with Google')) {
+        button.remove();
+      }
+    });
+    document.querySelectorAll('img[alt="Profile"]').forEach((image) => image.remove());
+
     function copyDraftSuccess(btn) {
       const label = document.getElementById('copy-btn-label');
       if (label) {

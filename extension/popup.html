@@ -151,21 +151,29 @@
       </div>
 
       <div class="card">
+        <div class="profile-section-title">Basic details</div>
         <div class="form-group">
           <label class="form-label">Full Name</label>
-          <input id="personaName" type="text" value="Priya Sharma">
+          <input id="personaName" type="text" placeholder="e.g. Priya Sharma">
         </div>
+        <div class="profile-section-title">Education</div>
         <div class="form-group">
-          <label class="form-label">Education / Status</label>
-          <input id="personaStatus" type="text" value="Final year B.Tech CSE student at VIT">
+          <label class="form-label">College / Education</label>
+          <input id="personaStatus" type="text" placeholder="e.g. B.Tech CSE, VIT Vellore">
         </div>
+        <div class="profile-section-title">Skills</div>
         <div class="form-group">
-          <label class="form-label">Key Skills & Tech Stack</label>
-          <input id="personaSkills" type="text" value="React, Next.js, TypeScript, Node.js, Tailwind">
+          <label class="form-label">Add skills as tags</label>
+          <div id="personaSkillsTags" class="skills-tags"></div>
+          <div class="skill-entry-row">
+            <input id="personaSkillInput" type="text" placeholder="Type a skill, then Enter">
+            <button id="addPersonaSkillBtn" type="button" class="add-skill-btn">Add</button>
+          </div>
         </div>
+        <div class="profile-section-title">About you</div>
         <div class="form-group">
           <label class="form-label">Background / Projects</label>
-          <textarea id="personaBackground" rows="3">Passionate about building fast, responsive user interfaces and AI tools.</textarea>
+          <textarea id="personaBackground" rows="3" placeholder="Projects, interests, or achievements"></textarea>
         </div>
 
         <button id="savePersonaBtn" class="btn-primary" style="margin-top: 6px;">
